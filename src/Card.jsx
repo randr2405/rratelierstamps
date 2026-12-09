@@ -8,6 +8,7 @@ import { SALON } from "./salon";
 import History from "./History";
 import Info from "./Info";
 import InstallPrompt from "./InstallPrompt";
+import NotifyPrompt from "./NotifyPrompt";
 
 export default function Card({ user, isStaff }) {
   const [c, setC] = useState(null);
@@ -37,6 +38,7 @@ export default function Card({ user, isStaff }) {
           <p className="welcome">{SALON.welcome}</p>
 
           <InstallPrompt />
+          <NotifyPrompt uid={user.uid} />
 
           <div className="grid">
             {Array.from({ length: STAMPS_PER_REWARD }, (_, i) => {

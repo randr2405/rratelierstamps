@@ -1,0 +1,7 @@
+{
+  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }],
+  "crons": [
+    { "path": "/api/nudge", "schedule": "0 13 * * 5" },
+    { "path": "/api/winback", "schedule": "0 7 * * *" }
+  ]
+}

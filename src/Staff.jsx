@@ -101,6 +101,7 @@ export default function Staff() {
 
       if (entry) {
         const key = push(ref(db, `history/${cust.id}`)).key;
+        updates[`${path}/lastStampAt`] = serverTimestamp();
         updates[`history/${cust.id}/${key}`] = { ...entry, at: serverTimestamp(), by: auth.currentUser.uid };
         await update(ref(db), updates);
       }
